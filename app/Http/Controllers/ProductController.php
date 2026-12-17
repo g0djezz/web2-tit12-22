@@ -14,22 +14,26 @@ class ProductController extends Controller
         //ส่งหน้าเว็บ                     แนบค่าตัวแปร $products
         return view('products.index', compact('products'));
     }
+
     public function create(Request $request){
         return view('products.create');
     }
+
     public function store(Request $request){
-      Product::create([
-            'name' => $request->name,
-            'price' => $request->price,
-            'desc' => $request->desc,
-            'image' => $request->image,
+         Product::create([
+          'name' => $request -> name,
+          'price' => $request -> price,
+          'desc' => $request -> desc,
+          'image' => $request -> image,
         ]);
 
-        return redirect()->route('products.index');
+        return redirect() -> route ('products.index');
     }
+
     public function edit(Product $products){
         return view('products.edit', compact('products'));
     }
+
     public function update(Request $request, Product $products){
         $products->update  ([
             'name' => $request->name,
@@ -40,6 +44,7 @@ class ProductController extends Controller
 
         return redirect()->route('products.index');
     }
+
     public function delete(Product $product){
 
         $product->delete();

@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title','เพิ่มสินค้าใหม่')
+@section('title','เพิ่มสินค้า')
 
 @section('content')
 
@@ -78,7 +78,10 @@
     <br>
 
     <label for="">ราคา</label>
-    <input type="text" name="price">
+    <input type="number" name="price" value="{{ old('price') }}" min="0" max="9999999999" step="1" required>
+    @error('price')
+        <p role="alert">{{ $message }}</p>
+    @enderror
 
     <br>
 
