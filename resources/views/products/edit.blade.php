@@ -1,0 +1,92 @@
+
+@extends('layouts.app')
+
+@section('title','แก้ไขสินค้า')
+
+@section('content')
+
+<style>
+    body {
+        background: linear-gradient(135deg, #090919, #151535, #211442);
+        color: white;
+    }
+
+    form {
+        width: 450px;
+        margin: 40px auto;
+        padding: 30px;
+        background: rgba(25, 25, 55, 0.95);
+        border: 1px solid #805ad5;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+    }
+
+    label {
+        display: inline-block;
+        margin: 10px 0;
+        color: #c4b5fd;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        background: #101025;
+        color: white;
+        border: 1px solid #554080;
+        border-radius: 7px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #a78bfa;
+        box-shadow: 0 0 10px #8b5cf6;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background: linear-gradient(90deg, #6d28d9, #9333ea);
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #a855f7;
+        box-shadow: 0 0 15px #a855f7;
+    }
+</style>
+
+<form action="{{ route('products.update', $products->id) }}" method="post">
+    @csrf
+    @method('PUT')
+
+    <label for="">ชื่อสินค้า</label>
+    <input type="text" name="name" value="{{ $products->name }}">
+
+    <br>
+
+    <label for="">ราคา</label>
+    <input type="text" name="price"value="{{ $products->price }}">
+
+    <br>
+
+    <label for="">รายละเอียด</label>
+    <input type="text" name="desc" value="{{ $products->desc }}">
+
+    <br>
+
+    <label for="">ภาพสินค้า</label>
+    <input type="text" name="image" value="{{ $products->image }}">
+
+    <br>
+
+    <button type="submit">บันทึก</button>
+
+</form>
+
+@endsection
